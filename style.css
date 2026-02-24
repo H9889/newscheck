@@ -1,0 +1,579 @@
+:root {
+    --primary-color: #4CAF50;
+    --primary-hover: #45a049;
+    --danger-color: #f44336;
+    --danger-hover: #da190b;
+    --success-color: #2196F3;
+    --success-hover: #0b7dda;
+    --bg-color: #e8f5e9;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --check-color: #ff9800;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poor Story', system-ui, sans-serif;
+    font-size: 1.1rem;
+    background-color: #e0f7fa;
+    /* 좀 더 귀여운 하늘색 배경 */
+    background-image: radial-gradient(#b2ebf2 2px, transparent 2px);
+    /* 도트 패턴 */
+    background-size: 30px 30px;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    background-color: var(--card-bg);
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+    min-height: 650px;
+    border: 5px solid #fff;
+}
+
+.screen {
+    display: none;
+    padding: 30px 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 650px;
+    width: 100%;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 시작 화면 전용 스타일 */
+.title-decoration {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    margin-top: 20px;
+}
+
+.main-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #3f51b5;
+    line-height: 1.4;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.main-title .highlight {
+    color: #ff5722;
+    font-size: 3.5rem;
+    background: linear-gradient(120deg, transparent 0%, transparent 6%, #ffd54f 20%, #ffd54f 80%, transparent 95%, transparent 100%);
+}
+
+.intro-box {
+    background-color: #fff9c4;
+    padding: 30px;
+    border-radius: 20px;
+    border: 3px dashed #fbc02d;
+    margin-bottom: 40px;
+    width: 80%;
+    text-align: center;
+}
+
+.intro-box p {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #5d4037;
+}
+
+.intro-box p:last-child {
+    margin-bottom: 0;
+}
+
+.hero-text {
+    color: #e91e63;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.character-decoration {
+    font-size: 3.5rem;
+    letter-spacing: 20px;
+    margin-top: 30px;
+}
+
+/* 애니메이션 모음 */
+@keyframes bounceText {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.text-bounce {
+    animation: bounceText 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 15px rgba(76, 175, 80, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+    }
+}
+
+.pulse-btn {
+    animation: pulse 2s infinite;
+    font-size: 1.8rem !important;
+    padding: 20px 50px !important;
+    border-radius: 40px !important;
+    background: linear-gradient(45deg, var(--primary-color), #8bc34a);
+}
+
+/* 일반 버튼 */
+.main-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Poor Story', system-ui, sans-serif;
+    transition: all 0.2s;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.main-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px 15px;
+    border-bottom: 2px dashed #eee;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    color: #555;
+    align-self: flex-start;
+}
+
+.news-card {
+    background-color: #fff;
+    border: 3px solid #eee;
+    border-radius: 15px;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.news-header {
+    background-color: #e8eaf6;
+    padding: 10px 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.news-tag {
+    background-color: #3f51b5;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.news-content {
+    padding: 30px;
+}
+
+.news-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #222;
+    line-height: 1.4;
+    word-break: keep-all;
+    text-align: left;
+}
+
+.news-content p {
+    font-size: 1.4rem;
+    margin-bottom: 0;
+    text-align: left;
+    color: #444;
+}
+
+/* 가로 레이아웃 구조 */
+.game-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.left-panel {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+}
+
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 타당성 체크리스트 구역 */
+.checklist-section {
+    width: 100%;
+    background-color: #fff8e1;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 2px solid #ffe082;
+    flex-grow: 1;
+}
+
+.checklist-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: #f57f17;
+}
+
+.guide-text {
+    font-size: 1rem;
+    color: #795548;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+    font-size: 1.3rem;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 10px;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+}
+
+.check-item:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.check-item input {
+    display: none;
+}
+
+.custom-radio {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #bdbdbd;
+    border-radius: 50%;
+    margin-right: 12px;
+    position: relative;
+    background-color: white;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.check-item input:checked+.custom-radio {
+    border-color: var(--check-color);
+}
+
+.check-item input:checked+.custom-radio::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: var(--check-color);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.check-text {
+    color: #444;
+    line-height: 1.4;
+}
+
+.check-item input:checked~.check-text {
+    font-weight: bold;
+    color: #b71c1c;
+    text-decoration: underline;
+    text-decoration-color: rgba(183, 28, 28, 0.3);
+}
+
+/* 판결 버튼 */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+.action-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Poor Story', system-ui, sans-serif;
+    transition: all 0.2s;
+}
+
+.action-btn .icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.action-btn .text {
+    font-size: 1.5rem;
+    word-break: keep-all;
+}
+
+.false-btn {
+    background-color: #ffebee;
+    color: var(--danger-color);
+    border: 3px solid rgba(244, 67, 54, 0.3);
+}
+
+.false-btn:hover {
+    background-color: var(--danger-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.true-btn {
+    background-color: #e3f2fd;
+    color: var(--success-color);
+    border: 3px solid rgba(33, 150, 243, 0.3);
+}
+
+.true-btn:hover {
+    background-color: var(--success-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    transform: scale(0.9);
+    animation: scaleUp 0.3s forwards;
+}
+
+@keyframes scaleUp {
+    to {
+        transform: scale(1);
+    }
+}
+
+.large-icon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.feedback-checks {
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: left;
+    font-size: 1rem;
+    color: #d32f2f;
+}
+
+.feedback-checks p {
+    text-align: left;
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+    color: inherit;
+    line-height: 1.5;
+}
+
+#feedback-desc {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    text-align: left;
+    background-color: #f1f8e9;
+    padding: 20px;
+    border-radius: 10px;
+    color: #33691e;
+    word-break: keep-all;
+}
+
+/* 결과 화면 */
+.score-card {
+    background: linear-gradient(135deg, #fff9c4, #fff59d);
+    padding: 20px;
+    border-radius: 20px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.badge {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.score-card h2 {
+    font-size: 2rem;
+    color: #f57f17;
+    margin-bottom: 10px;
+}
+
+#final-score {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--danger-color);
+}
+
+.review-section {
+    width: 100%;
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.review-section h3 {
+    text-align: left;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+#review-list {
+    list-style-type: none;
+    text-align: left;
+}
+
+#review-list li {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--primary-color);
+}
+
+#review-list li strong {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: #222;
+}
+
+#review-list li .answer-text {
+    color: #666;
+    font-size: 1rem;
+    display: block;
+    margin-top: 5px;
+}
+
+@media (max-width: 800px) {
+    .game-layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .screen {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .news-content h2 {
+        font-size: 1.3rem;
+    }
+
+    .action-btn .text {
+        font-size: 1.1rem;
+    }
+}

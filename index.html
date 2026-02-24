@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>뉴스의 타당성 판별 게임</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poor+Story&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- 시작 화면 -->
+        <div id="start-screen" class="screen active">
+            <div class="title-decoration text-bounce">✨ 🔍 ✨</div>
+            <h1 class="main-title">출동! 디지털 뉴스<br><span class="highlight">타당성 판별 보드게임</span></h1>
+            <div class="intro-box">
+                <p>우리가 매일 보는 재미있는 뉴스, 과연 다 진짜일까요?</p>
+                <p><strong>4가지 타당성 기준</strong>을 적용해 가짜 뉴스를 잡아내는<br>멋진 <span class="hero-text">마스터 판별사</span>가 되어보세요!</p>
+            </div>
+            <button id="start-btn" class="main-btn pulse-btn">🚀 게임 시작하기 🚀</button>
+            <div class="character-decoration">🕵️‍♂️ 📝 💡</div>
+        </div>
+
+        <!-- 게임 화면 -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <span class="level">레벨: 초보 판별사</span>
+                <span class="progress">뉴스: <span id="current-question-num">1</span> / <span
+                        id="total-questions">5</span></span>
+            </div>
+
+            <div class="game-layout">
+                <!-- 좌측: 뉴스 카드 영역 -->
+                <div class="left-panel">
+                    <div class="news-card">
+                        <div class="news-header">
+                            <span class="news-tag">오늘의 뉴스</span>
+                        </div>
+                        <div class="news-content">
+                            <h2 id="news-title">제목</h2>
+                            <p id="news-desc">내용</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 평가 영역 -->
+                <div class="right-panel">
+                    <!-- 4가지 타당성 체크리스트 -->
+                    <div class="checklist-section">
+                        <h3>🔍 타당성 판단 체크리스트</h3>
+                        <p class="guide-text">아래 기준 중 <strong>가장 의심스러운 한 가지</strong>를 선택하세요.</p>
+
+                        <label class="check-item">
+                            <input type="radio" name="flaw" id="check-1" value="source">
+                            <span class="custom-radio"></span>
+                            <span class="check-text">1. 자료의 출처가 명확하지 않다.</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="radio" name="flaw" id="check-2" value="value">
+                            <span class="custom-radio"></span>
+                            <span class="check-text">2. 가치 있고 중요한 뉴스가 아니다.</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="radio" name="flaw" id="check-3" value="support">
+                            <span class="custom-radio"></span>
+                            <span class="check-text">3. 활용한 자료들이 관점을 뒷받침하지 못한다.</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="radio" name="flaw" id="check-4" value="relation">
+                            <span class="custom-radio"></span>
+                            <span class="check-text">4. 뉴스의 관점과 보도 내용이 서로 관련이 없다.</span>
+                        </label>
+                    </div>
+
+                    <!-- 최종 판결 버튼 -->
+                    <div class="action-buttons">
+                        <button class="action-btn false-btn" onclick="submitAnswer(false)">
+                            <span class="icon">❌</span>
+                            <span class="text">타당하지 않은 뉴스</span>
+                        </button>
+                        <button class="action-btn true-btn" onclick="submitAnswer(true)">
+                            <span class="icon">⭕</span>
+                            <span class="text">타당한 뉴스</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 결과 피드백 모달 -->
+        <div id="feedback-modal" class="modal">
+            <div class="modal-content">
+                <div id="feedback-icon" class="large-icon">🎉</div>
+                <h2 id="feedback-title">정답입니다!</h2>
+                <div class="feedback-checks" id="feedback-checks">
+                    <!-- 스크립트에서 부족한 점 리스트업 -->
+                </div>
+                <p id="feedback-desc">해설</p>
+                <button id="next-btn" class="main-btn">다음 뉴스 확인하기</button>
+            </div>
+        </div>
+
+        <!-- 최종 결과 화면 -->
+        <div id="result-screen" class="screen">
+            <h1>🏆 판별 결과</h1>
+            <div class="score-card">
+                <div id="final-badge" class="badge">🥇</div>
+                <h2 id="final-level">마스터 판별사</h2>
+                <p>정답 수: <span id="final-score">5</span> / 5</p>
+                <p id="final-message">대단해요! 어떤 뉴스도 4가지 기준으로 완벽하게 판별해 냈습니다.</p>
+            </div>
+
+            <div class="review-section">
+                <h3>나의 판별 일지</h3>
+                <ul id="review-list">
+                    <!-- 자바스크립트로 내가 쓴 이유들이 추가됨 -->
+                </ul>
+            </div>
+
+            <button id="restart-btn" class="main-btn">다시 하기</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
